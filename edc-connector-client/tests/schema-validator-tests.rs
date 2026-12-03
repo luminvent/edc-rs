@@ -13,7 +13,7 @@ mod schema_validators {
 
     static SERIAL: LazyLock<Mutex<()>> = LazyLock::new(|| Mutex::new(()));
 
-    use edc_connector_client::{
+    use edc_connector_client_next::{
         types::{
             cached_document::{DocumentType, NewCachedDocument, PullStrategy},
             schema_validator::{NewSchemaValidatorRegistration, SchemaValidatorRegistration},

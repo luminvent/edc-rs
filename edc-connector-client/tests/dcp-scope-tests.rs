@@ -4,7 +4,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use edc_connector_client::{
+use edc_connector_client_next::{
     types::{
         dcp_scope::{DcpScope, DcpScopeType, NewDcpScope},
         query::Query,

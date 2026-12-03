@@ -4,7 +4,7 @@ mod common;
 // provider's well-known versions document and matches it against its profiles.
 #[allow(clippy::unwrap_used)]
 mod discovery {
-    use edc_connector_client::{types::discovery::DiscoveryRequest, EdcConnectorApiVersion};
+    use edc_connector_client_next::{types::discovery::DiscoveryRequest, EdcConnectorApiVersion};
     use rstest::rstest;
 
     use crate::common::{consumer_virtual_edc, provider_virtual_edc, setup_client, ClientParams};

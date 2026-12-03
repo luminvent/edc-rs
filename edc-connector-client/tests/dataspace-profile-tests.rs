@@ -4,7 +4,7 @@ mod common;
 // writing them needs the admin scope.
 #[allow(clippy::unwrap_used)]
 mod dataspace_profiles {
-    use edc_connector_client::{
+    use edc_connector_client_next::{
         types::{
             dataspace_profile::{DataspaceProfile, DataspaceProtocol, TrustedIssuer},
             query::Query,

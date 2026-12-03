@@ -3,7 +3,7 @@ mod common;
 mod contract_negotiations {
 
     mod initiate {
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             types::{
                 catalog::DatasetRequest,
                 contract_negotiation::ContractRequest,
@@ -148,10 +148,10 @@ mod contract_negotiations {
             consumer, consumer_virtual_edc, provider, provider_virtual_edc,
             seed_contract_negotiation, setup_client, ClientParams,
         };
-        use edc_connector_client::types::contract_negotiation::{
+        use edc_connector_client_next::types::contract_negotiation::{
             ContractNegotiationKind, ContractNegotiationState,
         };
-        use edc_connector_client::EdcConnectorApiVersion;
+        use edc_connector_client_next::EdcConnectorApiVersion;
         use rstest::rstest;
 
         #[rstest]
@@ -231,8 +231,8 @@ mod contract_negotiations {
             consumer, consumer_virtual_edc, provider, provider_virtual_edc,
             seed_contract_negotiation, setup_client, ClientParams,
         };
-        use edc_connector_client::types::query::Query;
-        use edc_connector_client::EdcConnectorApiVersion;
+        use edc_connector_client_next::types::query::Query;
+        use edc_connector_client_next::EdcConnectorApiVersion;
         use rstest::rstest;
 
         #[rstest]
@@ -275,7 +275,7 @@ mod contract_negotiations {
     }
 
     mod terminate {
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             types::contract_negotiation::ContractNegotiationState, EdcConnectorApiVersion, Error,
             ManagementApiError,
         };
@@ -336,7 +336,7 @@ mod contract_negotiations {
             consumer, consumer_virtual_edc, provider, provider_virtual_edc,
             seed_contract_agreement, setup_client, ClientParams,
         };
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             EdcConnectorApiVersion, Error, ManagementApiError, ManagementApiErrorDetailKind,
         };
         use reqwest::StatusCode;
@@ -409,7 +409,7 @@ mod contract_negotiations {
             seed_contract_agreement, seed_contract_negotiation_with_offer, setup_client,
             wait_for_negotiation_state, ClientParams,
         };
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             types::contract_negotiation::ContractNegotiationState, EdcConnectorApiVersion, Error,
             ManagementApiError, ManagementApiErrorDetailKind,
         };

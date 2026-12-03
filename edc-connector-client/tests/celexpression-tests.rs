@@ -4,7 +4,7 @@ mod common;
 // connector: every test authenticates as the admin.
 #[allow(clippy::unwrap_used)]
 mod celexpressions {
-    use edc_connector_client::{
+    use edc_connector_client_next::{
         types::{
             common_expression_language::{
                 CelExpressionTestRequest, CommonExpressionLanguage, NewCommonExpressionLanguage,

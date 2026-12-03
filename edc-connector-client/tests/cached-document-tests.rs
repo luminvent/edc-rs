@@ -4,7 +4,7 @@ mod common;
 // connector: every test authenticates as the admin.
 #[allow(clippy::unwrap_used)]
 mod cached_documents {
-    use edc_connector_client::{
+    use edc_connector_client_next::{
         types::cached_document::{CachedDocument, DocumentType, NewCachedDocument, PullStrategy},
         EdcConnectorApiVersion, Error, ManagementApiError, ManagementApiErrorDetailKind,
     };

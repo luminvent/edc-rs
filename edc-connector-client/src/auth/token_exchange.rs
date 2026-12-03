@@ -6,15 +6,15 @@
 //! connector. See the
 //! [JAD token exchange spec](https://github.com/eclipse-dataspace-hub/jad/blob/main/docs/token-exchange.md).
 
+use bon::Builder;
+use reqwest::{header, Client, StatusCode, Url};
+use serde::Deserialize;
+use std::io::Read;
 use std::{
     path::PathBuf,
     sync::Arc,
     time::{Duration, Instant},
 };
-use std::io::Read;
-use bon::Builder;
-use reqwest::{header, Client, StatusCode, Url};
-use serde::Deserialize;
 use tokio::sync::Mutex;
 
 use crate::{EdcResult, Error};
@@ -48,27 +48,24 @@ impl SubjectToken {
     async fn read(&self) -> EdcResult<String> {
         match self {
             SubjectToken::File(path) => {
-                let mut file = std::fs::File::open(path)
-                  .map_err(|source| {
-                      auth_error(TokenExchangeError::SubjectToken {
-                          path: path.clone(),
-                          source,
-                      })
-                  })?;
-                
+                let mut file = std::fs::File::open(path).map_err(|source| {
+                    auth_error(TokenExchangeError::SubjectToken {
+                        path: path.clone(),
+                        source,
+                    })
+                })?;
+
                 let mut token = String::new();
 
-                file.read_to_string(&mut token)
-                  .map_err(|source| {
-                     auth_error(TokenExchangeError::SubjectToken {
-                         path: path.clone(),
-                         source,
-                     })
-                 })?;
+                file.read_to_string(&mut token).map_err(|source| {
+                    auth_error(TokenExchangeError::SubjectToken {
+                        path: path.clone(),
+                        source,
+                    })
+                })?;
 
-               Ok(token.trim().to_string())
-
-            },
+                Ok(token.trim().to_string())
+            }
             SubjectToken::Static(token) => Ok(token.clone()),
         }
     }

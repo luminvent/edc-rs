@@ -120,7 +120,9 @@ impl TransferProcess {
         &self.callback_addresses
     }
 
-    pub fn error_detail(&self) -> Option<&str> { self.error_detail.as_deref() }
+    pub fn error_detail(&self) -> Option<&str> {
+        self.error_detail.as_deref()
+    }
 }
 
 #[derive(Debug, Deserialize, Clone, PartialEq)]

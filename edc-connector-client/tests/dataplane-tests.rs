@@ -10,7 +10,7 @@ mod dataplane {
             provider, register_dataplane, setup_client, unregister_dataplane, ClientParams,
             DATAPLANE_ENDPOINT,
         };
-        use edc_connector_client::EdcConnectorApiVersion;
+        use edc_connector_client_next::EdcConnectorApiVersion;
         use rstest::rstest;
 
         #[rstest]
@@ -45,7 +45,7 @@ mod dataplane {
             provider_virtual_edc, register_dataplane, setup_client, unregister_dataplane,
             ClientParams, DATAPLANE_ENDPOINT,
         };
-        use edc_connector_client::{types::query::Query, EdcConnectorApiVersion};
+        use edc_connector_client_next::{types::query::Query, EdcConnectorApiVersion};
         use rstest::rstest;
 
         #[rstest]
@@ -78,7 +78,7 @@ mod dataplane {
     }
 
     mod register {
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             types::dataplane::{DataPlaneAuthorization, DataPlaneRegistrationMessage},
             EdcConnectorApiVersion,
         };
@@ -172,7 +172,7 @@ mod dataplane {
     }
 
     mod delete {
-        use edc_connector_client::{
+        use edc_connector_client_next::{
             EdcConnectorApiVersion, Error, ManagementApiError, ManagementApiErrorDetailKind,
         };
         use reqwest::StatusCode;

@@ -3,7 +3,7 @@
 
 #![allow(clippy::unwrap_used)]
 
-use edc_connector_client::{
+use edc_connector_client_next::{
     Auth, EdcConnectorApiVersion, EdcConnectorClient, SubjectToken, TokenExchangeConfig,
 };
 use wiremock::{

@@ -6,7 +6,7 @@ mod common;
 mod participants {
     use std::collections::HashMap;
 
-    use edc_connector_client::{
+    use edc_connector_client_next::{
         types::{
             dataspace_profile::{DataspaceProfile, DataspaceProtocol},
             participants::{

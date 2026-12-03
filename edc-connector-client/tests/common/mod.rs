@@ -3,9 +3,9 @@
 use std::{collections::HashMap, future::Future, thread, time::Duration};
 
 use bon::Builder;
-use edc_connector_client::types::dataspace_profile::{DataspaceProfile, DataspaceProtocol};
-use edc_connector_client::types::ExtraTokenFields;
-use edc_connector_client::{
+use edc_connector_client_next::types::dataspace_profile::{DataspaceProfile, DataspaceProtocol};
+use edc_connector_client_next::types::ExtraTokenFields;
+use edc_connector_client_next::{
     types::{
         asset::NewAsset,
         catalog::DatasetRequest,

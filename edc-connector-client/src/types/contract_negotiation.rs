@@ -167,7 +167,9 @@ impl ContractNegotiation {
         &self.protocol
     }
 
-    pub fn asset_id(&self) -> &Option<String> { &self.asset_id }
+    pub fn asset_id(&self) -> &Option<String> {
+        &self.asset_id
+    }
 
     pub fn error_detail(&self) -> Option<&str> {
         self.error_detail.as_deref()
