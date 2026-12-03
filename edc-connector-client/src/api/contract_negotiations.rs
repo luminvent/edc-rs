@@ -109,4 +109,54 @@ impl<'a> ContractNegotiationApi<'a> {
             .await
             .map(|results| results.into_iter().map(|ctx| ctx.inner).collect())
     }
+    
+    #[cfg(feature = "contract-negotiation-review")]
+    pub async fn review(&self, id: &str) -> EdcResult<Policy> {
+        let url = self
+          .client
+          .path_for(self.version, &[CONTRACT_NEGOTIATIONS_PATH, id, "review"]);
+
+        self.client
+          .get::<WithContext<Policy>>(url)
+          .await
+          .map(|context| context.inner)
+    }
+
+    #[cfg(feature = "contract-negotiation-review")]
+    pub async fn approve(&self, id: &str) -> EdcResult<()> {
+        let url = self
+          .client
+          .path_for(self.version, &[CONTRACT_NEGOTIATIONS_PATH, id, "approve"]);
+
+        self.client
+          .post_no_response(
+              url,
+              &self
+                .client
+                .context_for(self.version, &serde_json::Value::Null),
+          )
+          .await
+    }
+
+    #[cfg(feature = "contract-negotiation-review")]
+    pub async fn review_terminate(&self, id: &str, reason: &str) -> EdcResult<()> {
+        let url = self.client.path_for(
+            self.version,
+            &[CONTRACT_NEGOTIATIONS_PATH, id, "review-terminate"],
+        );
+
+        let request = TerminateNegotiation::builder()
+          .id(id.to_string())
+          .reason(reason.to_string())
+          .build();
+
+        self.client
+          .post_no_response(
+              url,
+              &self
+                .client
+                .context_for(self.version, &request),
+          )
+          .await
+    }
 }
