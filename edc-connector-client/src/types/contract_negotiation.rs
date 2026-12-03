@@ -93,10 +93,11 @@ pub struct NegotiationState {
     state: ContractNegotiationState,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Serialize, Builder)]
 #[serde(rename_all = "camelCase")]
 pub struct TerminateNegotiation {
     #[serde(rename = "@type")]
+    #[builder(default = "TerminateNegotiation".to_string())]
     pub(crate) ty: String,
     #[serde(rename = "@id")]
     pub(crate) id: String,

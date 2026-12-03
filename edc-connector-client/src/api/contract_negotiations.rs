@@ -109,15 +109,15 @@ impl<'a> ContractNegotiationApi<'a> {
             .await
             .map(|results| results.into_iter().map(|ctx| ctx.inner).collect())
     }
-    
+
     #[cfg(feature = "contract-negotiation-review")]
-    pub async fn review(&self, id: &str) -> EdcResult<Policy> {
+    pub async fn review(&self, id: &str) -> EdcResult<crate::types::policy::Policy> {
         let url = self
           .client
           .path_for(self.version, &[CONTRACT_NEGOTIATIONS_PATH, id, "review"]);
 
         self.client
-          .get::<WithContext<Policy>>(url)
+          .get::<WithContext<crate::types::policy::Policy>>(url)
           .await
           .map(|context| context.inner)
     }
